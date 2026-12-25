@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:toku/models/number.dart';
 
 class Iteminfo extends StatelessWidget {
-  const Iteminfo({Key? key, required this.item}) : super(key: key);
+  const Iteminfo({super.key, required this.item});
 
   final ItemModel item;
 

@@ -3,7 +3,7 @@ import 'package:toku/components/item.dart';
 import 'package:toku/models/number.dart';
 
 class PhrasesPage extends StatelessWidget {
-  const PhrasesPage({Key? key}) : super(key: key);
+  const PhrasesPage({super.key});
 
   static const List<List<String>> _phrases = [
     ['are_you_coming', 'Are you coming?', 'Kimasu ka?'],

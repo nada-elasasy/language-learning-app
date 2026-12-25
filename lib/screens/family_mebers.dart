@@ -3,7 +3,7 @@ import 'package:toku/components/item.dart';
 import 'package:toku/models/number.dart';
 
 class FamilyMeberspage extends StatelessWidget {
-  const FamilyMeberspage({Key? key}) : super(key: key);
+  const FamilyMeberspage({super.key});
 
   // [image, sound, english, japanese]
   static const List<List<String>> _family = [

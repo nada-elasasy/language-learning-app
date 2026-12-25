@@ -3,8 +3,7 @@ import 'package:toku/components/item_info.dart';
 import 'package:toku/models/number.dart';
 
 class Item extends StatelessWidget {
-  const Item({Key? key, required this.item, required this.color})
-      : super(key: key);
+  const Item({super.key, required this.item, required this.color});
 
   final ItemModel item;
   final Color color;
@@ -13,6 +12,7 @@ class Item extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 100,
+      margin: const EdgeInsets.only(bottom: 2),
       color: color,
       child: Row(
         children: [

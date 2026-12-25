@@ -3,7 +3,7 @@ import 'package:toku/components/item.dart';
 import 'package:toku/models/number.dart';
 
 class NumbersPage extends StatelessWidget {
-  const NumbersPage({Key? key}) : super(key: key);
+  const NumbersPage({super.key});
 
   static const List<List<String>> _words = [
     ['one', 'ichi'],

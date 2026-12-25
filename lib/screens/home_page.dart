@@ -4,9 +4,10 @@ import 'package:toku/screens/family_mebers.dart';
 import 'package:toku/screens/numbers_page.dart';
 import 'package:toku/screens/phrases_page.dart';
 import 'package:toku/screens/colors_page.dart';
+import 'package:toku/screens/quiz_page.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   void _open(BuildContext context, Widget page) {
     Navigator.push(context, MaterialPageRoute(builder: (_) => page));
@@ -20,7 +21,7 @@ class HomePage extends StatelessWidget {
         backgroundColor: const Color(0xFF6B4226),
         foregroundColor: Colors.white,
       ),
-      body: Column(
+      body: ListView(
         children: [
           Category(
             text: 'Numbers',
@@ -41,6 +42,11 @@ class HomePage extends StatelessWidget {
             text: 'Phrases',
             color: const Color(0xFF50E0EA),
             onTap: () => _open(context, const PhrasesPage()),
+          ),
+          Category(
+            text: 'Quiz',
+            color: const Color(0xFF3F51B5),
+            onTap: () => _open(context, const QuizPage()),
           ),
         ],
       ),

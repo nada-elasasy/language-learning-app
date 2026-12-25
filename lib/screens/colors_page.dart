@@ -3,7 +3,7 @@ import 'package:toku/components/item.dart';
 import 'package:toku/models/number.dart';
 
 class ColorsPage extends StatelessWidget {
-  const ColorsPage({Key? key}) : super(key: key);
+  const ColorsPage({super.key});
 
   // [image, sound, english, japanese]
   static const List<List<String>> _colors = [
