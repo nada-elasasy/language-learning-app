@@ -18,6 +18,7 @@ Numbers, family members, colors, phrases, and a listening quiz.
 <img src="screenshots/home.png" width="160" alt="Home" />
 <img src="screenshots/numbers.png" width="160" alt="Numbers" />
 <img src="screenshots/family.png" width="160" alt="Family members" />
+<img src="screenshots/colors.png" width="160" alt="Colors" />
 <img src="screenshots/phrases.png" width="160" alt="Phrases" />
 <img src="screenshots/quiz.png" width="160" alt="Quiz" />
 
