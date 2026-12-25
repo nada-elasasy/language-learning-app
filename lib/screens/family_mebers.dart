@@ -3,73 +3,45 @@ import 'package:toku/components/item.dart';
 import 'package:toku/models/number.dart';
 
 class FamilyMeberspage extends StatelessWidget {
-  const FamilyMeberspage({Key? key}) : super(key: key);
-  final List<ItemModel> numbers = const [
-    ItemModel(
-        image: 'assets/images/family_members/family_father.png',
-        jpName: 'ichi',
-        enName: 'father',
-        sound: 'sounds/numbers/number_one_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_two.png',
-        jpName: 'ni',
-        enName: 'mother',
-        sound: 'sounds/numbers/number_two_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_three.png',
-        jpName: 'san',
-        enName: 'three',
-        sound: 'sounds/numbers/number_three_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_four.png',
-        jpName: 'shi',
-        enName: 'four',
-        sound: 'sounds/numbers/number_four_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_five.png',
-        jpName: 'go',
-        enName: 'five',
-        sound: 'assets/sounds/numbers/number_five_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_six.png',
-        jpName: 'ROKU',
-        enName: 'six',
-        sound: 'sounds/numbers/number_six_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_seven.png',
-        jpName: 'jj',
-        enName: 'seven',
-        sound: 'sounds/numbers/number_seven_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_eight.png',
-        jpName: 'hachi',
-        enName: 'eight',
-        sound: 'sounds/numbers/number_eight_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_nine.png',
-        jpName: 'kyu',
-        enName: 'nine',
-        sound: 'sounds/numbers/number_nine_sound.mp3'),
-    ItemModel(
-        image: 'assets/images/numbers/number_ten.png',
-        jpName: 'ju',
-        enName: 'ten',
-        sound: 'sounds/numbers/number_ten_sound.mp3')
+  const FamilyMeberspage({super.key});
+
+  // [image, sound, english, japanese]
+  static const List<List<String>> _family = [
+    ['father', 'father', 'Father', 'Chichi'],
+    ['mother', 'mother', 'Mother', 'Haha'],
+    ['son', 'son', 'Son', 'Musuko'],
+    ['daughter', 'daughter', 'Daughter', 'Musume'],
+    ['grandfather', 'grand father', 'Grandfather', 'Ojiisan'],
+    ['grandmother', 'grand mother', 'Grandmother', 'Obaasan'],
+    ['older_brother', 'older bother', 'Older brother', 'Ani'],
+    ['older_sister', 'older sister', 'Older sister', 'Ane'],
+    ['younger_brother', 'younger brohter', 'Younger brother', 'Otouto'],
+    ['younger_sister', 'younger sister', 'Younger sister', 'Imouto'],
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Family members',
-              style: TextStyle(color: Colors.white)),
-          backgroundColor: const Color.fromARGB(255, 65, 38, 10)),
+        title: const Text('Family Members'),
+        backgroundColor: const Color(0xFF41260A),
+        foregroundColor: Colors.white,
+      ),
       body: ListView.builder(
-          itemCount: numbers.length,
-          itemBuilder: (context, num) {
-            print(num);
-            return Item(color: const Color(0xff558B37), item: numbers[num]);
-          }),
+        itemCount: _family.length,
+        itemBuilder: (context, index) {
+          final member = _family[index];
+          return Item(
+            color: const Color(0xFF558B37),
+            item: ItemModel(
+              image: 'assets/images/family_members/family_${member[0]}.png',
+              sound: 'sounds/family_members/${member[1]}.wav',
+              enName: member[2],
+              jpName: member[3],
+            ),
+          );
+        },
+      ),
     );
   }
 }
