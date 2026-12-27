@@ -1,41 +1,47 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:toku/models/number.dart';
+import 'package:toku/models/word.dart';
 
 class Iteminfo extends StatelessWidget {
-  const Iteminfo({super.key, required this.item});
+  const Iteminfo({super.key, required this.word});
 
-  final ItemModel item;
+  final Word word;
 
   static final AudioPlayer _player = AudioPlayer();
 
   Future<void> _playSound() async {
     await _player.stop();
-    await _player.play(AssetSource(item.sound));
+    await _player.play(AssetSource(word.sound));
   }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(item.jpName,
-                  style: const TextStyle(fontSize: 22, color: Colors.white)),
-              Text(item.enName,
-                  style: const TextStyle(fontSize: 18, color: Colors.white70)),
-            ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 0, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(word.ja,
+                    style:
+                        const TextStyle(fontSize: 22, color: Colors.white)),
+                Text('${word.kana}  •  ${word.romaji}',
+                    style:
+                        const TextStyle(fontSize: 14, color: Colors.white)),
+                Text(word.en,
+                    style:
+                        const TextStyle(fontSize: 16, color: Colors.white70)),
+              ],
+            ),
           ),
-        ),
-        IconButton(
-          onPressed: _playSound,
-          icon: const Icon(Icons.play_arrow, color: Colors.white, size: 30),
-        ),
-      ],
+          IconButton(
+            onPressed: _playSound,
+            icon: const Icon(Icons.play_arrow, color: Colors.white, size: 30),
+          ),
+        ],
+      ),
     );
   }
 }

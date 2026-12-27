@@ -1,53 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:toku/components/category_item.dart';
-import 'package:toku/screens/family_mebers.dart';
-import 'package:toku/screens/numbers_page.dart';
-import 'package:toku/screens/phrases_page.dart';
-import 'package:toku/screens/colors_page.dart';
+import 'package:toku/data/words.dart';
+import 'package:toku/logic/progress.dart';
+import 'package:toku/models/word.dart';
+import 'package:toku/screens/hiragana_page.dart';
 import 'package:toku/screens/quiz_page.dart';
+import 'package:toku/screens/review_page.dart';
+import 'package:toku/screens/word_list_page.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
-  void _open(BuildContext context, Widget page) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  Progress _progress = const Progress();
+
+  @override
+  void initState() {
+    super.initState();
+    _reload();
   }
+
+  Future<void> _reload() async {
+    final progress = await Progress.load();
+    if (mounted) setState(() => _progress = progress);
+  }
+
+  Future<void> _open(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    await _reload();
+  }
+
+  Widget _category(String text, Color color, Widget page) =>
+      Category(text: text, color: color, onTap: () => _open(page));
+
+  Widget _list(String title, Color color, List<Word> words) => _category(
+      title, color, WordListPage(title: title, words: words, color: color));
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Toku'),
-        backgroundColor: const Color(0xFF6B4226),
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Toku')),
       body: ListView(
+        padding: const EdgeInsets.only(bottom: 16),
         children: [
-          Category(
-            text: 'Numbers',
-            color: const Color(0xFFEF9235),
-            onTap: () => _open(context, const NumbersPage()),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: Text(
+              '🔥 Streak: ${_progress.streak}    🏆 Best: ${_progress.best}%',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 18),
+            ),
           ),
-          Category(
-            text: 'Family Members',
-            color: const Color(0xFF458B00),
-            onTap: () => _open(context, const FamilyMeberspage()),
-          ),
-          Category(
-            text: 'Colors',
-            color: const Color(0xFF9E0D70),
-            onTap: () => _open(context, const ColorsPage()),
-          ),
-          Category(
-            text: 'Phrases',
-            color: const Color(0xFF50E0EA),
-            onTap: () => _open(context, const PhrasesPage()),
-          ),
-          Category(
-            text: 'Quiz',
-            color: const Color(0xFF3F51B5),
-            onTap: () => _open(context, const QuizPage()),
-          ),
+          _list('Numbers', const Color(0xFFB35F00), numberWords),
+          _list('Family Members', const Color(0xFF3A7000), familyWords),
+          _list('Colors', const Color(0xFF9E0D70), colorWords),
+          _list('Phrases', const Color(0xFF00696F), phraseWords),
+          _category(
+              'Hiragana', const Color(0xFF6D4C9F), const HiraganaPage()),
+          _category('Quiz', const Color(0xFF3F51B5), const QuizPage()),
+          _category('Review', const Color(0xFF8E3B46), const ReviewPage()),
         ],
       ),
     );

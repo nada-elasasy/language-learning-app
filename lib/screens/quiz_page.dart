@@ -1,45 +1,26 @@
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:toku/data/words.dart';
+import 'package:toku/logic/progress.dart';
+import 'package:toku/logic/quiz_session.dart';
+import 'package:toku/models/word.dart';
 
 class QuizPage extends StatefulWidget {
-  const QuizPage({super.key});
+  const QuizPage({super.key, this.pool = allWords});
+
+  /// Words to ask about.
+  final List<Word> pool;
 
   @override
   State<QuizPage> createState() => _QuizPageState();
 }
 
 class _QuizPageState extends State<QuizPage> {
-  // english: sound
-  static const Map<String, String> _words = {
-    'One': 'numbers/number_one_sound.mp3',
-    'Two': 'numbers/number_two_sound.mp3',
-    'Three': 'numbers/number_three_sound.mp3',
-    'Four': 'numbers/number_four_sound.mp3',
-    'Five': 'numbers/number_five_sound.mp3',
-    'Black': 'colors/black.wav',
-    'Red': 'colors/red.wav',
-    'Green': 'colors/green.wav',
-    'White': 'colors/white.wav',
-    'Father': 'family_members/father.wav',
-    'Mother': 'family_members/mother.wav',
-    'Son': 'family_members/son.wav',
-    'Daughter': 'family_members/daughter.wav',
-  };
-
-  static const int _total = 10;
-
   final AudioPlayer _player = AudioPlayer();
-  List<String> _questions = [];
-  List<String> _options = [];
-  String? _selected;
-  int _index = 0;
-  int _score = 0;
+  late QuizSession _quiz = _newQuiz();
 
-  @override
-  void initState() {
-    super.initState();
-    _start();
-  }
+  QuizSession _newQuiz() =>
+      QuizSession(pool: widget.pool, distractors: allWords);
 
   @override
   void dispose() {
@@ -47,58 +28,38 @@ class _QuizPageState extends State<QuizPage> {
     super.dispose();
   }
 
-  void _start() {
-    _questions = (_words.keys.toList()..shuffle()).take(_total).toList();
-    _index = 0;
-    _score = 0;
-    _prepare();
-  }
-
-  void _prepare() {
-    _selected = null;
-    final answer = _questions[_index];
-    final wrong = _words.keys.where((w) => w != answer).toList()..shuffle();
-    _options = [answer, ...wrong.take(3)]..shuffle();
-  }
-
   Future<void> _play() async {
     await _player.stop();
-    await _player.play(AssetSource('sounds/${_words[_questions[_index]]}'));
-  }
-
-  void _choose(String option) {
-    if (_selected != null) return;
-    setState(() {
-      _selected = option;
-      if (option == _questions[_index]) _score++;
-    });
+    await _player.play(AssetSource(_quiz.current.sound));
   }
 
   void _next() {
-    setState(() {
-      _index++;
-      if (_index < _total) _prepare();
-    });
+    setState(_quiz.next);
+    if (_quiz.isFinished) {
+      Progress.saveQuiz(
+        percent: (_quiz.score * 100 / _quiz.questions.length).round(),
+        missed: _quiz.missed,
+        correct: _quiz.correct,
+      );
+    }
   }
 
-  Color? _colorFor(String option) {
-    if (_selected == null) return null;
-    if (option == _questions[_index]) return Colors.green;
-    if (option == _selected) return Colors.red;
+  Color? _colorFor(Word option) {
+    if (_quiz.selected == null) return null;
+    if (option.en == _quiz.current.en) return Colors.green.shade300;
+    if (option.en == _quiz.selected!.en) return Colors.red.shade300;
     return null;
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Quiz'),
-        backgroundColor: const Color(0xFF41260A),
-        foregroundColor: Colors.white,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: _index == _total ? _result() : _question(),
+      appBar: AppBar(title: const Text('Quiz')),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: _quiz.isFinished ? _result() : _question(),
+        ),
       ),
     );
   }
@@ -106,13 +67,12 @@ class _QuizPageState extends State<QuizPage> {
   Widget _result() {
     return Center(
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Score: $_score / $_total',
+          Text('Score: ${_quiz.score} / ${_quiz.questions.length}',
               style: const TextStyle(fontSize: 32)),
           const SizedBox(height: 24),
           ElevatedButton(
-            onPressed: () => setState(_start),
+            onPressed: () => setState(() => _quiz = _newQuiz()),
             child: const Text('Play again'),
           ),
         ],
@@ -124,24 +84,28 @@ class _QuizPageState extends State<QuizPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Question ${_index + 1} of $_total'),
-        const SizedBox(height: 24),
+        Text('Question ${_quiz.index + 1} of ${_quiz.questions.length}'),
+        const SizedBox(height: 16),
         IconButton(
           iconSize: 80,
           onPressed: _play,
           icon: const Icon(Icons.volume_up),
         ),
-        const SizedBox(height: 24),
-        for (final option in _options)
+        if (_quiz.selected != null)
+          Text('${_quiz.current.ja}  ${_quiz.current.kana}',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 24)),
+        const SizedBox(height: 16),
+        for (final option in _quiz.options)
           Card(
             color: _colorFor(option),
             child: ListTile(
-              title: Text(option, textAlign: TextAlign.center),
-              onTap: () => _choose(option),
+              title: Text(option.en, textAlign: TextAlign.center),
+              onTap: () => setState(() => _quiz.choose(option)),
             ),
           ),
-        const Spacer(),
-        if (_selected != null)
+        const SizedBox(height: 16),
+        if (_quiz.selected != null)
           ElevatedButton(onPressed: _next, child: const Text('Next')),
       ],
     );
