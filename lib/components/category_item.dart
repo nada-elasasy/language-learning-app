@@ -13,6 +13,8 @@ class Category extends StatelessWidget {
     'Colors': Icons.palette,
     'Phrases': Icons.chat_bubble,
     'Quiz': Icons.quiz,
+    'Hiragana': Icons.translate,
+    'Review': Icons.replay,
   };
 
   @override

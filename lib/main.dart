@@ -15,7 +15,7 @@ class TokuApp extends StatelessWidget {
       title: 'Toku',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: HomePage(),
+      home: const HomePage(),
     );
   }
 }

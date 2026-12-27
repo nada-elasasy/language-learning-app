@@ -13,14 +13,7 @@ Numbers, family members, colors, phrases, and a listening quiz.
 
 ### 📥 [Download the latest APK](https://github.com/nada-elasasy/language-learning-app/releases/latest)
 
-<br />
 
-<img src="screenshots/home.png" width="160" alt="Home" />
-<img src="screenshots/numbers.png" width="160" alt="Numbers" />
-<img src="screenshots/family.png" width="160" alt="Family members" />
-<img src="screenshots/colors.png" width="160" alt="Colors" />
-<img src="screenshots/phrases.png" width="160" alt="Phrases" />
-<img src="screenshots/quiz.png" width="160" alt="Quiz" />
 
 </div>
 
@@ -34,23 +27,37 @@ Numbers, family members, colors, phrases, and a listening quiz.
 - [Testing](#testing)
 - [Author](#author)
 
+## Preview
+
+<div align="center">
+
+<img src="screenshots/home.png" width="200" alt="home" />
+<img src="screenshots/numbers.png" width="200" alt="numbers" />
+<img src="screenshots/family.png" width="200" alt="family" />
+<img src="screenshots/colors.png" width="200" alt="colors" />
+<img src="screenshots/quiz.png" width="200" alt="quiz" />
+<img src="screenshots/review.png" width="200" alt="review" />
+
+</div>
+
 ## Features
 
 | | Feature | Details |
 | --- | --- | --- |
-| 🔢 | **Numbers** | One to ten with pictures and pronunciation. |
-| 👨‍👩‍👧 | **Family members** | Common family words. |
-| 🎨 | **Colors** | Basic colors with visual samples. |
-| 💬 | **Phrases** | Everyday sentences with audio. |
-| 🧠 | **Listening quiz** | Hear a word, pick its meaning, and see your score. |
-| 📴 | **Works offline** | All images and sounds are bundled with the app. |
+| 🇯🇵 | **Japanese script** | Kanji or kana, reading, romaji and meaning. |
+| 🔊 | **Vocabulary** | Numbers, family members, colors and phrases with audio. |
+| あ | **Hiragana chart** | The 46 basic characters. |
+| 🧠 | **Listening quiz** | Ten random words from the whole vocabulary. |
+| 🔁 | **Review** | Practise the words you got wrong. |
+| 🔥 | **Progress** | Best score and daily streak. |
+| 📴 | **Works offline** | Everything is stored on the device. |
 
 ## How the quiz works
 
 1. Ten words are picked at random.
 2. Tap the speaker to hear the Japanese word.
 3. Choose one of four English meanings.
-4. The correct answer is highlighted, and the score is shown at the end.
+4. Wrong answers are saved for review until you get them right.
 
 ## Tech stack
 
@@ -58,6 +65,7 @@ Numbers, family members, colors, phrases, and a listening quiz.
 | --- | --- |
 | Framework | Flutter and Dart |
 | Audio | audioplayers |
+| Local storage | shared_preferences |
 | Testing | flutter_test |
 | CI/CD | GitHub Actions |
 
@@ -66,6 +74,8 @@ Numbers, family members, colors, phrases, and a listening quiz.
 ```
 lib/
 ├── components/   # Reusable widgets
+├── data/         # Words and hiragana
+├── logic/        # Quiz, streak and saved progress
 ├── models/       # Data models
 ├── screens/      # App screens
 ├── theme/        # App theme
