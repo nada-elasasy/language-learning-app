@@ -121,7 +121,7 @@ const List<Word> familyWords = [
       'お祖父さん',
       'おじいさん',
       'ojiisan',
-      'sounds/family_members/grand father.wav',
+      'sounds/family_members/grandfather.wav',
       'assets/images/family_members/family_grandfather.png',
   ),
   Word(
@@ -129,7 +129,7 @@ const List<Word> familyWords = [
       'お祖母さん',
       'おばあさん',
       'obaasan',
-      'sounds/family_members/grand mother.wav',
+      'sounds/family_members/grandmother.wav',
       'assets/images/family_members/family_grandmother.png',
   ),
   Word(
@@ -137,7 +137,7 @@ const List<Word> familyWords = [
       '兄',
       'あに',
       'ani',
-      'sounds/family_members/older bother.wav',
+      'sounds/family_members/older_brother.wav',
       'assets/images/family_members/family_older_brother.png',
   ),
   Word(
@@ -145,7 +145,7 @@ const List<Word> familyWords = [
       '姉',
       'あね',
       'ane',
-      'sounds/family_members/older sister.wav',
+      'sounds/family_members/older_sister.wav',
       'assets/images/family_members/family_older_sister.png',
   ),
   Word(
@@ -153,7 +153,7 @@ const List<Word> familyWords = [
       '弟',
       'おとうと',
       'otouto',
-      'sounds/family_members/younger brohter.wav',
+      'sounds/family_members/younger_brother.wav',
       'assets/images/family_members/family_younger_brother.png',
   ),
   Word(
@@ -161,7 +161,7 @@ const List<Word> familyWords = [
       '妹',
       'いもうと',
       'imouto',
-      'sounds/family_members/younger sister.wav',
+      'sounds/family_members/younger_sister.wav',
       'assets/images/family_members/family_younger_sister.png',
   ),
 ];
@@ -188,7 +188,7 @@ const List<Word> colorWords = [
       'くすんだ黄色',
       'くすんだきいろ',
       'kusunda kiiro',
-      'sounds/colors/dusty yellow.wav',
+      'sounds/colors/dusty_yellow.wav',
       'assets/images/colors/color_dusty_yellow.png',
   ),
   Word(

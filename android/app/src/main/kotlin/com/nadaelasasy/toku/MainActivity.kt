@@ -1,4 +1,4 @@
-package com.example.toku
+package com.nadaelasasy.toku
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -15,7 +15,7 @@ class QuizPage extends StatefulWidget {
 }
 
 class _QuizPageState extends State<QuizPage> {
-  final AudioPlayer _player = AudioPlayer();
+  AudioPlayer? _player;
   late QuizSession _quiz = _newQuiz();
 
   QuizSession _newQuiz() =>
@@ -23,13 +23,14 @@ class _QuizPageState extends State<QuizPage> {
 
   @override
   void dispose() {
-    _player.dispose();
+    _player?.dispose();
     super.dispose();
   }
 
   Future<void> _play() async {
-    await _player.stop();
-    await _player.play(AssetSource(_quiz.current.sound));
+    final player = _player ??= AudioPlayer();
+    await player.stop();
+    await player.play(AssetSource(_quiz.current.sound));
   }
 
   void _next() {
@@ -89,6 +90,7 @@ class _QuizPageState extends State<QuizPage> {
         const SizedBox(height: 16),
         IconButton(
           iconSize: 80,
+          tooltip: 'Play word',
           onPressed: _play,
           icon: const Icon(Icons.volume_up),
         ),
