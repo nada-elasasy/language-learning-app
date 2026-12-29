@@ -37,6 +37,7 @@ class Iteminfo extends StatelessWidget {
             ),
           ),
           IconButton(
+            tooltip: 'Play ${word.en}',
             onPressed: _playSound,
             icon: const Icon(Icons.play_arrow, color: Colors.white, size: 30),
           ),

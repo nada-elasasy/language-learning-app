@@ -56,7 +56,7 @@ Numbers, family members, colors, phrases, and a listening quiz.
 
 1. Ten words are picked at random.
 2. Tap the speaker to hear the Japanese word.
-3. Choose one of four English meanings.
+3. Choose one of four English meanings from the same category.
 4. Wrong answers are saved for review until you get them right.
 
 ## Tech stack
