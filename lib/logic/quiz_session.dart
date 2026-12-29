@@ -1,5 +1,5 @@
 import 'dart:math';
-
+import 'package:toku/data/words.dart';
 import 'package:toku/models/word.dart';
 
 /// Quiz state and scoring, kept apart from the UI so it can be tested.
@@ -31,7 +31,11 @@ class QuizSession {
   void _prepare() {
     if (isFinished) return;
     selected = null;
-    final wrong = distractors.where((w) => w.en != current.en).toList()
+    final group = [numberWords, familyWords, colorWords, phraseWords]
+        .firstWhere((g) => g.contains(current));
+    final wrong = distractors
+        .where((w) => w.en != current.en && group.contains(w))
+        .toList()
       ..shuffle(_random);
     options = [current, ...wrong.take(3)]..shuffle(_random);
   }

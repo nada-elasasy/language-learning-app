@@ -8,7 +8,6 @@ import 'package:toku/models/word.dart';
 class QuizPage extends StatefulWidget {
   const QuizPage({super.key, this.pool = allWords});
 
-  /// Words to ask about.
   final List<Word> pool;
 
   @override
@@ -37,7 +36,9 @@ class _QuizPageState extends State<QuizPage> {
     setState(_quiz.next);
     if (_quiz.isFinished) {
       Progress.saveQuiz(
-        percent: (_quiz.score * 100 / _quiz.questions.length).round(),
+        percent: identical(widget.pool, allWords)
+            ? (_quiz.score * 100 / _quiz.questions.length).round()
+            : 0,
         missed: _quiz.missed,
         correct: _quiz.correct,
       );

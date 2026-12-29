@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:toku/data/words.dart';
 import 'package:toku/logic/quiz_session.dart';
 
-QuizSession newQuiz() => QuizSession(
-    pool: allWords, distractors: allWords, random: Random(1));
+QuizSession newQuiz() =>
+    QuizSession(pool: allWords, distractors: allWords, random: Random(1));
 
 void main() {
   test('all correct answers give a full score', () {
@@ -40,5 +40,17 @@ void main() {
 
     expect(quiz.options.map((w) => w.en).toSet().length, 4);
     expect(quiz.options, contains(quiz.current));
+  });
+
+  test('options come from the same category', () {
+    final quiz = newQuiz();
+    while (!quiz.isFinished) {
+      final group = [numberWords, familyWords, colorWords, phraseWords]
+          .firstWhere((g) => g.contains(quiz.current));
+      expect(quiz.options.every(group.contains), isTrue);
+      expect(quiz.options.length, 4);
+      quiz.choose(quiz.current);
+      quiz.next();
+    }
   });
 }
